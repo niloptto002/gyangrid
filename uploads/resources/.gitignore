@@ -1,0 +1,6 @@
+uploads/resources/*
+uploads/avatars/*
+!uploads/resources/.htaccess
+!uploads/avatars/.htaccess
+*.log
+.DS_Store
