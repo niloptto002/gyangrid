@@ -1,0 +1,7 @@
+.hero { background: linear-gradient(135deg, rgba(13,110,253,.12), rgba(25,135,84,.12)); }
+.card { transition: transform .15s ease, box-shadow .15s ease; }
+.resource-col .card:hover { transform: translateY(-2px); }
+.btn .spinner-border { width: 1rem; height: 1rem; border-width: .15em; }
+.fade-out { opacity: 0; transition: opacity .35s ease; }
+[data-bookmark] .bi-bookmark-fill { color: var(--bs-primary); }
+@media (max-width: 576px) { .display-5 { font-size: 2rem; } }
