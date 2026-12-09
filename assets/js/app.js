@@ -1,3 +1,4 @@
+
 // GyanGrid front-end: form checks, Fetch (Ajax) actions with loading indicators, toasts, theme toggle.
 const csrf = () => document.querySelector('meta[name="csrf"]').content;
 const base = () => document.querySelector('meta[name="base"]').content;
@@ -155,3 +156,44 @@ async function onGoogleCredential(resp) {
     }
 }
 
+
+// ---------- clear click / active feedback and custom department/course inputs ----------
+document.addEventListener('click', ev => {
+  const target = ev.target.closest('button, .btn, .nav-link, .dropdown-item, [data-clickable]');
+  if (!target) return;
+  target.classList.add('is-clicked');
+  window.setTimeout(() => target.classList.remove('is-clicked'), 220);
+});
+
+document.querySelectorAll('[data-custom-select]').forEach(select => {
+  const sync = () => {
+    const key = select.dataset.customSelect;
+    const form = select.closest('form');
+    const custom = form?.querySelector(`[data-custom-field="${key}"]`);
+    if (custom) {
+      custom.classList.toggle('d-none', select.value !== '__custom');
+      custom.required = select.value === '__custom';
+    }
+    if (key === 'course') {
+      const departmentSelect = form?.querySelector('[name="department_id"]');
+      if (departmentSelect) departmentSelect.required = select.value === '__custom';
+      const wrap = form?.querySelector('[data-custom-course]');
+      if (wrap) {
+        const show = select.value === '__custom';
+        wrap.classList.toggle('d-none', !show);
+        wrap.querySelectorAll('input').forEach(input => input.required = show);
+      }
+    }
+  };
+  select.addEventListener('change', sync);
+  sync();
+});
+
+// If a user selects a custom department, do not submit the placeholder value as an ID.
+document.querySelectorAll('form').forEach(form => {
+  form.addEventListener('submit', () => {
+    form.querySelectorAll('select[data-custom-select], select[name="department"]').forEach(select => {
+      if (select.value === '__custom') select.dataset.customChoice = 'yes';
+    });
+  });
+});
