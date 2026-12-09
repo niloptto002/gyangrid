@@ -142,3 +142,16 @@ if (themeBtn) {
     if (!res.success) toast(res.message, 'danger');
   });
 }
+
+async function onGoogleCredential(resp) {
+    const res = await postJSON('api/google-login.php', {
+        credential: resp.credential
+    });
+
+    if (res.success) {
+        location.href = base() + '/' + res.redirect;
+    } else {
+        toast(res.message, 'danger');
+    }
+}
+

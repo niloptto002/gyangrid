@@ -29,6 +29,7 @@ require __DIR__ . '/includes/header.php';
       <div class="mb-3"><label class="form-label">Password</label><input class="form-control" type="password" name="password" data-label="Password" required></div>
       <button class="btn btn-primary w-100">Log in</button>
     </form>
+    <?php include __DIR__ . '/includes/google_button.php'; ?>
     <p class="text-center small mt-3 mb-0">New here? <a href="<?= url('signup.php') ?>">Create an account</a></p>
   </div></div>
 </div></div>

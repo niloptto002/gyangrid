@@ -44,6 +44,7 @@ require __DIR__ . '/includes/header.php';
       <div class="mb-3"><label class="form-label">Confirm password</label><input class="form-control" type="password" name="confirm" data-label="Confirm password" data-match="#password" required></div>
       <button class="btn btn-primary w-100">Sign up</button>
     </form>
+    <?php include __DIR__ . '/includes/google_button.php'; ?>
     <p class="text-center small mt-3 mb-0">Already have an account? <a href="<?= url('login.php') ?>">Log in</a></p>
   </div></div>
 </div></div>
